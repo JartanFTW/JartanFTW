@@ -25,8 +25,8 @@
 
 <h3 align="center">📜 Quote of the Day 📜 </h3>
 
-<p align="center"><i><!--QUOTE_TEXT_START-->All I&#x27;ve ever wanted is for someone to lie with me and to want nothing more than that. That alone has been the objective of everything I&#x27;ve ever chosen.<!--QUOTE_TEXT_END--></i></p>
-<p align="center"><sub><!--QUOTE_AUTHOR_START-->— Jonathan Carter<!--QUOTE_AUTHOR_END--></sub></p>
+<p align="center"><i><!--QUOTE_TEXT_START-->Highly annealed nervous systems are powerful stress-dissipation engines.<!--QUOTE_TEXT_END--></i></p>
+<p align="center"><sub><!--QUOTE_AUTHOR_START-->— Andrés Gómez-Emilsson<!--QUOTE_AUTHOR_END--></sub></p>
 
 ---
 
