@@ -121,7 +121,7 @@
 <p align="center">• My first language was Windows Batch, and my first program was a lemonade-stand market simulator; now I run a trading-automation company.</p>
 <p align="center">• I truly became a programmer by dropping myself into the deep end of async Python at 13 years old and never stopping.</p>
 <p align="center">• I build and work in <a href="https://github.com/devcontainers/">devcontainers</a> for clean reproducibility and effortless onboarding.</p>
-<p align="center">• The principles I'm obsessed with are (WIP): abstraction, separation of concerns, clean reproducibility, supply chain hardening, flexible & extensible architecture</p>
+<p align="center">• The principles I'm obsessed with are (WIP): abstraction, separation of concerns, clean reproducibility, structure over content, supply chain hardening, flexible & extensible architecture</p>
 <p align="center">...more to come as I think about it</p>
 
 <!--
