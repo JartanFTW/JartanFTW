@@ -104,6 +104,7 @@
 <h3 align="center">🚀 Open Source Projects 🚀</h3>
 
 <p align="center">
+  <a href="https://github.com/Jartan-LLC/greenrobin-stocks"><img src="https://repository-images.githubusercontent.com/1029353385/90dab42c-63f9-4533-99c4-36ed7a00689d" width="48%" alt="greenrobin-stocks"/></a>
   <a href="https://github.com/Jartan-LLC/scaffold"><img src="https://repository-images.githubusercontent.com/1268717504/bf2fe7f3-9cc1-4464-9826-e74822c9f054" width="48%" alt="scaffold"/></a>
   <a href="https://github.com/Jartan-LLC/enchantments"><img src="https://repository-images.githubusercontent.com/1396627351/0004e85f-6f50-4169-b9f5-cbf3aff67c29" width="48%" alt="enchantments"/></a>
   <a href="https://github.com/Jartan-LLC/grimoire"><img src="https://repository-images.githubusercontent.com/1272679886/5d626b99-f2d1-4dce-9a89-7de979c52ea3" width="48%" alt="grimoire"/></a>
