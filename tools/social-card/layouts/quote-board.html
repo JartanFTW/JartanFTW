@@ -1,0 +1,75 @@
+{% extends "_split.html" %}
+{# quote-board layout: a quote board, a row per market. Sized to stay readable in a link
+   preview, where a 1280x640 card is shown around 500px wide: nothing here is below 21px,
+   and it holds few rows, large, rather than many small ones. Fields are in ../README.md #}
+
+{% block style %}
+  /* Rubik, for the checked list: softer than Noto Sans without going soft. The base
+     layout does not declare it, so the family is named here. */
+  @font-face { font-family: "Rubik"; font-weight: 300 900; src: url("{{ fonts }}/Rubik.ttf"); }
+
+  /* The shared column is set larger here than the other split layouts use it. */
+  .owner { font-size: 28px; }
+  .headline { font-size: 44px; }
+  .description { font-size: 34px; margin-top: 20px; }
+  /* the shared chips, set as a checked list: readable at preview size, where a pill of
+     17px type is not */
+  .text-chips { display: block; margin-top: 26px; }
+  .text-chips span { display: block; padding: 0; border: none; background: none;
+    font: 38px/1.65 "Rubik", "Noto Sans", sans-serif; color: var(--muted); }
+  .text-chips span::before { content: "\2713  "; color: var(--success); font-weight: bold; }
+  .footer { font-size: 32px; max-width: 528px; }  /* stays clear of the board */
+
+  .board {
+    position: absolute;
+    left: 628px;
+    top: 40px;
+    width: 600px;
+    height: 560px;
+    padding: 26px;
+    display: flex;
+    flex-direction: column;
+    background: rgb(13 17 23 / 88%);
+    border: 2px solid var(--line);
+    border-radius: 18px;
+  }
+  .head { display: flex; align-items: center; gap: 12px; font: bold 30px "Noto Sans", sans-serif; }
+  /* a still card can't animate, so the dot carries its own halo instead */
+  .pulse { flex: none; width: 14px; height: 14px; border-radius: 50%; background: var(--success);
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--success) 20%, transparent); }
+
+  .rows { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+  .row { display: grid; grid-template-columns: 1fr 230px; column-gap: 16px; align-items: center;
+    padding: 18px 0; border-bottom: 1px solid color-mix(in srgb, var(--line) 55%, transparent); }
+  .row:last-child { border-bottom: none; }
+  /* the symbol and its market shrink together, so a long symbol can't push the price out */
+  .ticker { display: flex; align-items: center; gap: 12px; overflow: hidden; font-size: 38px; }
+  .symbol { flex: none; font: bold 1em/1.15 "Noto Sans", sans-serif; white-space: nowrap; }
+  .market { flex: none; padding: 4px 11px; border-radius: 999px; background: #161b22; border: 1px solid var(--line);
+    font: bold 0.56em "DejaVu Sans Mono", monospace; color: var(--muted); }
+  .price { text-align: right; white-space: nowrap; font: 40px "DejaVu Sans Mono", monospace; }
+  .price.up { color: var(--success); }
+  .price.down { color: var(--critical); }
+{% endblock %}
+
+{% block art %}
+  {% if quote_board %}
+  <div class="board">
+    {% if quote_board.title %}
+    <div class="head"><span class="pulse"></span><span>{{ quote_board.title }}</span></div>
+    {% endif %}
+
+    <div class="rows">
+      {% for row in (quote_board.rows or [])[:5] %}
+      <div class="row">
+        <div class="ticker fit">
+          <span class="symbol">{{ row.symbol }}</span>
+          {% if row.market %}<span class="market">{{ row.market }}</span>{% endif %}
+        </div>
+        <span class="price {{ row.move | default('') }}">{{ row.price }}</span>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+{% endblock %}

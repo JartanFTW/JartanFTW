@@ -1,0 +1,32 @@
+layout = "quote-board"
+owner = "Jartan-LLC"
+name = "greenrobin-stocks"
+name_accent = "green"
+description = "Equities, options, crypto,\nfutures and event contracts,\nin one unofficial Python client."
+chips = ["Async and sync", "Typed models", "Exact decimals"]
+show_chips = true
+footer = [{ text = "$ " }, { text = "pip install greenrobin-stocks", style = "fg" }]
+icon = "greenrobin-stocks.svg"  # Phosphor Icons chart-line-up-fill, MIT
+
+# The board stands for the markets the library reaches. The quotes are illustrative,
+# not a recorded session.
+[quote_board]
+title = "live quotes"
+rows = [
+  { symbol = "AAPL",      market = "stock",  price = "189.41",    move = "up" },
+  { symbol = "AAPL 190C", market = "option", price = "3.15",      move = "up" },
+  { symbol = "BTC-USD",   market = "crypto", price = "67,412.10", move = "down" },
+  { symbol = "ESH7",      market = "future", price = "5,842.25",  move = "up" },
+  { symbol = "FED-DEC",   market = "event",  price = "0.62",      move = "up" },
+]
+
+[style]
+# A vivid market green, deliberately not Robinhood's own brand swatch: the card names
+# them and borrows their shape of screen, which is nominative use; wearing their exact
+# colour too would be using more of the brand than identifying it needs.
+tile-from = "#00d154"
+tile-to = "#00894a"
+accent-from = "#5ce69b"
+accent-to = "#00d154"
+success = "#00d154"
+glow = "#07301f"

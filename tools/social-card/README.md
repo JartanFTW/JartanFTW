@@ -76,9 +76,9 @@ Footer styles: `muted` (default), `fg`, `string`, `success`.
 `[style]` keys: `leather`, `leather-edge`, `cover`, `parchment`, `parchment-edge`,
 `page-stack`, `ink`, `ink-faded`, `rubric`, `gold`, `sigil-size`.
 
-### recall, recall-constellation, constellation, index-cards, devices, matrix, chart, terminal, gauge, gem-grid, gem-log, gem-ladder, trade-themes, notifications, pipeline, repo-tree, hero, before-after, streak, rune-circle, catalogue, combine
+### recall, recall-constellation, constellation, index-cards, devices, matrix, chart, terminal, gauge, gem-grid, gem-log, gem-ladder, trade-themes, quote-board, notifications, pipeline, repo-tree, hero, before-after, streak, rune-circle, catalogue, combine
 
-Twenty-two layouts that share a dark text column on the left: owner, name with
+Twenty-three layouts that share a dark text column on the left: owner, name with
 `name_accent` in a gradient, headline, description and footer. Each draws something
 different on the right.
 
@@ -128,6 +128,11 @@ different on the right.
   front. A trade is `{ status, partner, give, receive }`, each side `{ total, items }`
   with up to four `{ icon, value }` items; a theme is `{ label, card, box, edge, ink,
   muted, value }`, its colours as CSS values.
+- **quote-board** draws a `[quote_board]`: a `title` beside a live dot, then up to five
+  `rows`, each `{ symbol, market, price, move }`, where `move` is `up` or `down` and
+  colours the price. This layout is set larger than the others throughout, and draws
+  `chips` as a checked list rather than pills, so that it still reads where a link
+  preview shows the card about 500px wide; it holds few rows for the same reason.
 - **notifications** stacks up to three phone-style alerts, each `{ icon, app, time,
   title, body }`.
 - **pipeline** draws `pipelines`, each `{ label, steps }` with steps `{ title, detail }`:
@@ -198,6 +203,8 @@ naming the text rather than writing a card with it cut off.
 ## Fonts
 
 `fonts/` bundles Noto Sans ([OFL](fonts/NotoSans-OFL.txt)), Cinzel
-([OFL](fonts/Cinzel-OFL.txt)), EB Garamond and EB Garamond Italic ([OFL](fonts/EBGaramond-OFL.txt))
-and DejaVu Sans Mono ([licence](fonts/DejaVu-LICENSE.txt)) so cards render the same on
-every machine.
+([OFL](fonts/Cinzel-OFL.txt)), EB Garamond and EB Garamond Italic ([OFL](fonts/EBGaramond-OFL.txt)),
+Rubik ([OFL](fonts/Rubik-OFL.txt)) and DejaVu Sans Mono ([licence](fonts/DejaVu-LICENSE.txt))
+so cards render the same on every machine. The base layouts declare every one of these but
+Cinzel, EB Garamond upright and Rubik; a layout that wants one declares it in its own
+`style` block, as quote-board does for Rubik.
