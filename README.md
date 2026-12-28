@@ -111,7 +111,7 @@ in heaven.<!--QUOTE_TEXT_END--></i></p>
 <h3 align="center">🚀 Open Source Projects 🚀</h3>
 
 <p align="center">
-  <a href="https://github.com/Jartan-LLC/pyfidelity"><img src="https://opengraph.githubassets.com/1/Jartan-LLC/pyfidelity" width="48%" alt="pyfidelity"/></a>
+  <a href="https://github.com/Jartan-LLC/pyfidelity"><img src="https://repository-images.githubusercontent.com/1018155414/d2da212e-97da-4193-8aad-b861e5eca627" width="48%" alt="pyfidelity"/></a>
   <a href="https://github.com/Jartan-LLC/greenrobin-stocks"><img src="https://repository-images.githubusercontent.com/1029353385/90dab42c-63f9-4533-99c4-36ed7a00689d" width="48%" alt="greenrobin-stocks"/></a>
   <a href="https://github.com/Jartan-LLC/scaffold"><img src="https://repository-images.githubusercontent.com/1268717504/bf2fe7f3-9cc1-4464-9826-e74822c9f054" width="48%" alt="scaffold"/></a>
   <a href="https://github.com/Jartan-LLC/enchantments"><img src="https://repository-images.githubusercontent.com/1396627351/0004e85f-6f50-4169-b9f5-cbf3aff67c29" width="48%" alt="enchantments"/></a>
