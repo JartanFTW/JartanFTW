@@ -73,7 +73,12 @@ def render_html(content_file, layout_override=None):
     # The bundled layouts stay on the search path so a custom layout can extend their bases.
     loader = jinja2.FileSystemLoader([layout.parent, HERE / "layouts"])
     env = jinja2.Environment(loader=loader, autoescape=True)
-    return env.get_template(layout.name).render(content), (width, height)
+    try:
+        return env.get_template(layout.name).render(content), (width, height)
+    except jinja2.UndefinedError as error:
+        # How a layout refuses content it cannot draw: it reads a name that says what is
+        # wrong, so the card stops here instead of being written with the content missing.
+        raise SystemExit(f"{layout.stem}: {error.message}") from None
 
 
 def screenshot(html, size, out):

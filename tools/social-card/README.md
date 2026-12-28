@@ -76,9 +76,9 @@ Footer styles: `muted` (default), `fg`, `string`, `success`.
 `[style]` keys: `leather`, `leather-edge`, `cover`, `parchment`, `parchment-edge`,
 `page-stack`, `ink`, `ink-faded`, `rubric`, `gold`, `sigil-size`.
 
-### recall, recall-constellation, constellation, index-cards, devices, matrix, chart, terminal, gauge, gem-grid, gem-log, gem-ladder, trade-themes, quote-board, notifications, pipeline, repo-tree, hero, before-after, streak, rune-circle, catalogue, combine
+### recall, recall-constellation, constellation, index-cards, devices, matrix, chart, terminal, gauge, gem-grid, gem-log, gem-ladder, trade-themes, quote-board, notifications, pipeline, repo-tree, hero, before-after, streak, rune-circle, catalogue, combine, order-ticket
 
-Twenty-three layouts that share a dark text column on the left: owner, name with
+Twenty-four layouts that share a dark text column on the left: owner, name with
 `name_accent` in a gradient, headline, description and footer. Each draws something
 different on the right.
 
@@ -156,6 +156,28 @@ different on the right.
   two columns.
 - **combine** shows `combine = { input, modifier, result, tags }`: three `{ icon, label }`
   slots joined by + and =, with `tags` beneath.
+- **order-ticket** writes a brokerage confirmation slip, for a project judged by the
+  order it sends and by what it does before sending one. A `[ticket]` holds a `title`
+  and an optional `badge` beside it, its `lines`, and a `stamp` struck at an angle
+  across the foot:
+
+  ```toml
+  [ticket]
+  title = "Order ticket"
+  lines = [{ label = "Symbol", value = "AAPL" }, { label = "Action", value = "BUY" }]
+  stamp = "Dry run"
+  stamp_detail = "no order sent"
+  stamp_style = "warning"
+  ```
+
+  A line's `style`, `warning` or `critical`, colours its value; a value too long for its
+  column shrinks, and stops the render rather than being cut off. The slip holds six
+  lines, and a seventh stops the render too, rather than going quietly missing from the
+  card. `stamp_detail` is a
+  string or footer-style segments. `stamp_style` and `badge_style` name a palette colour
+  (`success`, `warning`, `critical`, `accent-from`, `accent-to`, `fg`, `muted`) and
+  default to `success` and `warning`; the card's `icon` sits in the slip's header, and
+  the accent gradient runs down its binding edge. It adds no `[style]` keys of its own.
 
 The two constellation layouts scatter their stars from a fixed `seed` (a whole
 number), so a render is repeatable; set it in the content file to try another
@@ -199,6 +221,11 @@ layouts' scripts, `esc()` escapes text written into markup.
 
 If a `.fit` line still overflows at the smallest size, `card.py` stops with an error
 naming the text rather than writing a card with it cut off.
+
+A layout refuses content it cannot draw by reading a name that says what is wrong, such
+as `{{ order_ticket_draws_at_most_six_lines.stop }}` inside the test that caught it:
+`card.py` reports the undefined name against the layout and writes no card. Silently
+dropping what does not fit would leave a card that looks finished and is not.
 
 ## Fonts
 
