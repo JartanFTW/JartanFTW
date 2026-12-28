@@ -1,0 +1,36 @@
+layout = "order-ticket"
+owner = "Jartan-LLC"
+name = "pyfidelity"
+name_accent = "fidelity"
+headline = "Trade Fidelity from async Python"
+description = "Log in with 2FA, read accounts,\npositions and balances,\nand place orders."
+chips = ["Async-first", "Session reuse", "Dry-run orders"]
+show_chips = true
+footer = [{ text = "$ " }, { text = "pip install pyfidelity", style = "fg" }]
+icon = "pyfidelity.svg"  # Phosphor Icons receipt-fill, MIT
+
+# The slip stands for the order the library writes, and for the preview it takes before
+# any order is sent. The account number and the fill are the README's own example values,
+# illustrative rather than a recorded trade. The stamp says so in one place rather than
+# two, since dry = True is the guard the project is careful about.
+[ticket]
+title = "Order ticket"
+lines = [
+  { label = "Account",   value = "Z12345678" },
+  { label = "Symbol",    value = "AAPL" },
+  { label = "Action",    value = "BUY" },
+  { label = "Quantity",  value = "1" },
+  { label = "Type",      value = "MARKET" },
+  { label = "Time in force", value = "DAY" },
+]
+stamp = "Dry run"
+stamp_detail = "no order sent"
+stamp_style = "warning"
+
+[style]
+# A cool teal and blue, deliberately not Fidelity's own green: the card names them and
+# borrows their shape of paperwork, which is nominative use, but wearing their brand
+# colour too would take more of the brand than identifying it needs.
+accent-from = "#5fd3c4"
+accent-to = "#4493f8"
+glow = "#0b2740"

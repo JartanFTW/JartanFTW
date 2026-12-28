@@ -1,0 +1,97 @@
+{% extends "_split.html" %}
+{% from "_macros.html" import glyph, segments %}
+{# order-ticket layout: a brokerage confirmation slip, for a project whose point is the
+   order it writes and what it does before sending one. The [ticket] table and the
+   [style] keys it adds are in ../README.md #}
+
+{% block style %}
+  .ticket {
+    position: absolute;
+    left: 628px;
+    top: 40px;
+    width: 600px;
+    height: 560px;
+    padding: 28px 34px 32px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;  /* keeps the struck stamp's corners inside the slip */
+    background: rgb(13 17 23 / 88%);
+    border: 2px solid var(--line);
+    border-radius: 18px;
+  }
+  /* the accent rail down the binding edge, as on a paper ticket's stub */
+  .ticket::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 7px;
+    background: linear-gradient(180deg, var(--accent-from), var(--accent-to));
+  }
+
+  .slip-head { display: flex; align-items: center; gap: 13px; }
+  .slip-head .glyph { color: var(--accent-to); }
+  .slip-title { flex: 1; overflow: hidden; white-space: nowrap;
+    font: bold 29px "Noto Sans", sans-serif; }
+  .badge { flex: none; padding: 6px 14px; border-radius: 999px;
+    font: bold 19px "DejaVu Sans Mono", monospace; color: var(--badge-ink);
+    background: color-mix(in srgb, var(--badge-ink) 13%, transparent);
+    border: 1.5px solid color-mix(in srgb, var(--badge-ink) 45%, transparent); }
+
+  /* the tear-off line: what makes the panel read as a slip rather than a window */
+  .perforation { margin: 20px -34px 0; border-top: 2px dashed var(--line); }
+
+  .lines { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+  .line { display: grid; grid-template-columns: 200px 1fr; column-gap: 18px; align-items: baseline;
+    padding: 9px 0; border-bottom: 1px solid color-mix(in srgb, var(--line) 50%, transparent); }
+  .line:last-child { border-bottom: none; }
+  .line .label { font: bold 19px "Noto Sans", sans-serif; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--muted); }
+  /* bounded and clipped, so .fit shrinks a long value instead of pushing the column */
+  .line .value { text-align: right; overflow: hidden; white-space: nowrap;
+    font: 28px "DejaVu Sans Mono", monospace; color: var(--fg); }
+  .line .value.warning { color: var(--warning); }
+  .line .value.critical { color: var(--critical); }
+
+  /* the rubber stamp: struck at an angle, as one is, and in the outcome's own colour */
+  .stamp { position: relative; align-self: flex-end; margin: 16px 12px 2px;
+    padding: 13px 26px 15px; border: 3px solid currentColor; border-radius: 11px;
+    text-align: center; transform: rotate(-5deg); color: var(--stamp-ink); }
+  .stamp::before { content: ""; position: absolute; inset: 5px; border-radius: 6px;
+    border: 1.5px solid color-mix(in srgb, currentColor 55%, transparent); }
+  .stamp .word { font: bold 33px "Noto Sans", sans-serif; letter-spacing: 0.13em;
+    text-transform: uppercase; }
+  .stamp .detail { margin-top: 5px; font: 19px "DejaVu Sans Mono", monospace;
+    color: color-mix(in srgb, currentColor 80%, var(--fg)); }
+{% endblock %}
+
+{% block art %}
+  {% if ticket %}
+  <div class="ticket" style="--stamp-ink: var(--{{ ticket.stamp_style | default('success') }}); --badge-ink: var(--{{ ticket.badge_style | default('warning') }})">
+    {% if ticket.title or ticket.badge %}
+    <div class="slip-head">
+      {% if icon %}{{ glyph(icon, 32) }}{% endif %}
+      <div class="slip-title fit">{{ ticket.title }}</div>
+      {% if ticket.badge %}<span class="badge">{{ ticket.badge }}</span>{% endif %}
+    </div>
+    <div class="perforation"></div>
+    {% endif %}
+
+    <div class="lines">
+      {% if (ticket.lines or []) | length > 6 %}{{ order_ticket_draws_at_most_six_lines.stop }}{% endif %}
+      {% for line in ticket.lines or [] %}
+      <div class="line">
+        <span class="label">{{ line.label }}</span>
+        <span class="value fit {{ line.style | default('') }}">{{ line.value }}</span>
+      </div>
+      {% endfor %}
+    </div>
+
+    {% if ticket.stamp %}
+    <div class="stamp">
+      <div class="word">{{ ticket.stamp }}</div>
+      {% if ticket.stamp_detail %}<div class="detail">{{ segments(ticket.stamp_detail) }}</div>{% endif %}
+    </div>
+    {% endif %}
+  </div>
+  {% endif %}
+{% endblock %}
