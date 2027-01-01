@@ -9,7 +9,7 @@
         aria-labelledby="descId"
       >
         <title id="titleId">Jonathan Carter's GitHub Stats, Rank: A</title>
-        <desc id="descId">Total Stars Earned: 33, Total Commits  (last year) : 1524, Total PRs: 1482, Total Issues: 1795, Contributed to (last year): 45</desc>
+        <desc id="descId">Total Stars Earned: 33, Total Commits  (last year) : 1527, Total PRs: 1485, Total Issues: 1795, Contributed to (last year): 45</desc>
         <style>
           .header {
             font: 600 18px 'Segoe UI', Ubuntu, Sans-Serif;
@@ -73,7 +73,7 @@
         stroke-dashoffset: 251.32741228718345;
       }
       to {
-        stroke-dashoffset: 58.061033134343525;
+        stroke-dashoffset: 58.05596075416542;
       }
     }
   
